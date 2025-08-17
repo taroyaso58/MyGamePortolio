@@ -1,0 +1,157 @@
+@model IEnumerable<MyGamePortfolio.Models.Game>
+
+@{
+    ViewData["Title"] = "Oyunlar";
+    var category = ViewBag.Category as string;
+}
+
+<div class="container mt-5 pt-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1 class="display-4 fw-bold mb-3">
+                @if (!string.IsNullOrEmpty(category))
+                {
+                    <span>@category Oyunları</span>
+                }
+                else
+                {
+                    <span>Tüm Oyunlar</span>
+                }
+            </h1>
+            <p class="lead">Geliştirdiğim oyunları keşfedin ve oynayın</p>
+        </div>
+    </div>
+    
+    <!-- Filter Bar -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <h6 class="card-title mb-3">Kategoriye Göre Filtrele</h6>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="@Url.Action("Index", "Games")" 
+                           class="btn @(string.IsNullOrEmpty(category) ? "btn-primary" : "btn-outline-primary") btn-sm">
+                            Tümü (@Model.Count())
+                        </a>
+                        @{
+                            var categories = Model.GroupBy(g => g.Category).Select(g => new { Name = g.Key, Count = g.Count() });
+                        }
+                        @foreach (var cat in categories)
+                        {
+                            <a href="@Url.Action("Category", "Games", new { category = cat.Name })" 
+                               class="btn @(cat.Name.Equals(category, StringComparison.OrdinalIgnoreCase) ? "btn-primary" : "btn-outline-primary") btn-sm">
+                                @cat.Name (@cat.Count)
+                            </a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        @foreach (var game in Model)
+        {
+            <div class="col-lg-4 col-md-6 col-12">
+                <div class="card game-card h-100 shadow-sm">
+                    <div class="card-img-wrapper">
+                        <img src="@game.ImageUrl" class="card-img-top" alt="@game.Title" onerror="this.src='/images/placeholder-game.jpg';">
+                        <div class="card-overlay">
+                            <div class="overlay-content">
+                                <a href="@Url.Action("Details", "Games", new { id = game.Id })" 
+                                   class="btn btn-primary">
+                                    <i class="fas fa-eye me-1"></i>Detay
+                                </a>
+                                @if (!string.IsNullOrEmpty(game.GameUrl))
+                                {
+                                    <a href="@game.GameUrl" target="_blank" class="btn btn-success ms-2">
+                                        <i class="fas fa-play me-1"></i>Oyna
+                                    </a>
+                                }
+                                @if (!string.IsNullOrEmpty(game.GitHubUrl))
+                                {
+                                    <a href="@game.GitHubUrl" target="_blank" class="btn btn-dark ms-1">
+                                        <i class="fab fa-github me-1"></i>Kod
+                                    </a>
+                                }
+                            </div>
+                        </div>
+                        <span class="badge bg-@(GetStatusColor(game.Status)) position-absolute top-0 end-0 m-2">
+                            @GetStatusText(game.Status)
+                        </span>
+                    </div>
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">@game.Title</h5>
+                        <p class="card-text text-muted flex-grow-1">@game.ShortDescription</p>
+                        
+                        <div class="mb-3">
+                            <small class="text-muted">
+                                <i class="fas fa-tag me-1"></i>@game.Category
+                                <span class="ms-3">
+                                    <i class="fas fa-calendar me-1"></i>@game.CreatedDate.ToString("MMM yyyy")
+                                </span>
+                            </small>
+                        </div>
+                        
+                        <div class="tech-tags">
+                            @foreach (var tech in game.Technologies)
+                            {
+                                <span class="badge bg-secondary me-1 mb-1">@tech</span>
+                            }
+                        </div>
+                    </div>
+                    <div class="card-footer bg-transparent">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <small class="text-muted">
+                                @game.Screenshots.Count ekran görüntüsü
+                            </small>
+                            <a href="@Url.Action("Details", "Games", new { id = game.Id })" class="btn btn-sm btn-outline-primary">
+                                Detaylar <i class="fas fa-arrow-right ms-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+    
+    @if (!Model.Any())
+    {
+        <div class="row">
+            <div class="col-12 text-center py-5">
+                <i class="fas fa-gamepad fa-4x text-muted mb-3"></i>
+                <h3>Henüz oyun bulunamadı</h3>
+                <p class="text-muted">Bu kategoride henüz oyun bulunmamaktadır.</p>
+                <a href="@Url.Action("Index", "Games")" class="btn btn-primary">
+                    Tüm Oyunları Gör
+                </a>
+            </div>
+        </div>
+    }
+</div>
+
+@functions {
+    string GetStatusColor(MyGamePortfolio.Models.GameStatus status)
+    {
+        return status switch
+        {
+            MyGamePortfolio.Models.GameStatus.Completed => "success",
+            MyGamePortfolio.Models.GameStatus.InDevelopment => "warning",
+            MyGamePortfolio.Models.GameStatus.OnHold => "secondary",
+            MyGamePortfolio.Models.GameStatus.Prototype => "info",
+            _ => "secondary"
+        };
+    }
+    
+    string GetStatusText(MyGamePortfolio.Models.GameStatus status)
+    {
+        return status switch
+        {
+            MyGamePortfolio.Models.GameStatus.Completed => "Tamamlandı",
+            MyGamePortfolio.Models.GameStatus.InDevelopment => "Geliştirilmekte",
+            MyGamePortfolio.Models.GameStatus.OnHold => "Beklemede",
+            MyGamePortfolio.Models.GameStatus.Prototype => "Prototip",
+            _ => "Bilinmiyor"
+        };
+    }
+}

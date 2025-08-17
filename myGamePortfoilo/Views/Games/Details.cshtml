@@ -1,0 +1,211 @@
+@model MyGamePortfolio.Models.Game
+
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<div class="container mt-5 pt-4">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="@Url.Action("Index", "Home")">Ana Sayfa</a></li>
+            <li class="breadcrumb-item"><a href="@Url.Action("Index", "Games")">Oyunlar</a></li>
+            <li class="breadcrumb-item active" aria-current="page">@Model.Title</li>
+        </ol>
+    </nav>
+
+    <div class="row">
+        <!-- Game Info -->
+        <div class="col-lg-8">
+            <!-- Main Image -->
+            <div class="card mb-4">
+                <img src="@Model.ImageUrl" class="card-img-top game-main-image" alt="@Model.Title" onerror="this.src='/images/placeholder-game.jpg';">
+                <div class="card-img-overlay d-flex justify-content-between align-items-start">
+                    <span class="badge bg-@(GetStatusColor(Model.Status)) fs-6">
+                        @GetStatusText(Model.Status)
+                    </span>
+                    <div class="d-flex gap-2">
+                        @if (!string.IsNullOrEmpty(Model.GameUrl))
+                        {
+                            <a href="@Model.GameUrl" target="_blank" class="btn btn-success">
+                                <i class="fas fa-play me-2"></i>Oyunu Oyna
+                            </a>
+                        }
+                        @if (!string.IsNullOrEmpty(Model.GitHubUrl))
+                        {
+                            <a href="@Model.GitHubUrl" target="_blank" class="btn btn-dark">
+                                <i class="fab fa-github me-2"></i>Kaynak Kod
+                            </a>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game Description -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h2 class="mb-0">@Model.Title</h2>
+                    <p class="text-muted mb-0">@Model.ShortDescription</p>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">@Model.Description</p>
+                </div>
+            </div>
+
+            <!-- Screenshots -->
+            @if (Model.Screenshots != null && Model.Screenshots.Any())
+            {
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h4 class="mb-0">Ekran Görüntüleri</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="row g-3">
+                            @foreach (var screenshot in Model.Screenshots)
+                            {
+                                <div class="col-md-6 col-12">
+                                    <img src="@screenshot" class="img-fluid rounded shadow-sm screenshot-img" 
+                                         alt="@Model.Title Screenshot" 
+                                         data-bs-toggle="modal" 
+                                         data-bs-target="#screenshotModal"
+                                         data-bs-screenshot="@screenshot"
+                                         style="cursor: pointer;"
+                                         onerror="this.src='/images/placeholder-screenshot.jpg';">
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+            <!-- Game Stats -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Oyun Bilgileri</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <strong>Kategori:</strong>
+                            <span class="badge bg-primary ms-2">@Model.Category</span>
+                        </div>
+                        <div class="col-12">
+                            <strong>Durum:</strong>
+                            <span class="badge bg-@(GetStatusColor(Model.Status)) ms-2">@GetStatusText(Model.Status)</span>
+                        </div>
+                        <div class="col-12">
+                            <strong>Geliştirme Tarihi:</strong>
+                            <span class="ms-2">@Model.CreatedDate.ToString("MMMM yyyy")</span>
+                        </div>
+                        <div class="col-12">
+                            <strong>Ekran Görüntüleri:</strong>
+                            <span class="ms-2">@Model.Screenshots.Count adet</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Technologies -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Kullanılan Teknolojiler</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex flex-wrap gap-2">
+                        @foreach (var tech in Model.Technologies)
+                        {
+                            <span class="badge bg-secondary fs-6">@tech</span>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Eylemler</h5>
+                </div>
+                <div class="card-body d-grid gap-2">
+                    @if (!string.IsNullOrEmpty(Model.GameUrl))
+                    {
+                        <a href="@Model.GameUrl" target="_blank" class="btn btn-success btn-lg">
+                            <i class="fas fa-play me-2"></i>Oyunu Oyna
+                        </a>
+                    }
+                    @if (!string.IsNullOrEmpty(Model.GitHubUrl))
+                    {
+                        <a href="@Model.GitHubUrl" target="_blank" class="btn btn-dark">
+                            <i class="fab fa-github me-2"></i>Kaynak Kodu Görüntüle
+                        </a>
+                    }
+                    <a href="@Url.Action("Index", "Games")" class="btn btn-outline-primary">
+                        <i class="fas fa-arrow-left me-2"></i>Tüm Oyunlara Dön
+                    </a>
+                    <a href="@Url.Action("Category", "Games", new { category = Model.Category })" class="btn btn-outline-secondary">
+                        <i class="fas fa-tag me-2"></i>@Model.Category Oyunları
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Screenshot Modal -->
+<div class="modal fade" id="screenshotModal" tabindex="-1" aria-labelledby="screenshotModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="screenshotModalLabel">@Model.Title - Ekran Görüntüsü</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center">
+                <img id="modalScreenshot" src="" class="img-fluid" alt="Screenshot">
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    // Screenshot modal functionality
+    document.addEventListener('DOMContentLoaded', function() {
+        var screenshotModal = document.getElementById('screenshotModal');
+        var modalScreenshot = document.getElementById('modalScreenshot');
+        
+        screenshotModal.addEventListener('show.bs.modal', function (event) {
+            var button = event.relatedTarget;
+            var screenshot = button.getAttribute('data-bs-screenshot');
+            modalScreenshot.src = screenshot;
+        });
+    });
+</script>
+}
+
+@functions {
+    string GetStatusColor(MyGamePortfolio.Models.GameStatus status)
+    {
+        return status switch
+        {
+            MyGamePortfolio.Models.GameStatus.Completed => "success",
+            MyGamePortfolio.Models.GameStatus.InDevelopment => "warning",
+            MyGamePortfolio.Models.GameStatus.OnHold => "secondary",
+            MyGamePortfolio.Models.GameStatus.Prototype => "info",
+            _ => "secondary"
+        };
+    }
+    
+    string GetStatusText(MyGamePortfolio.Models.GameStatus status)
+    {
+        return status switch
+        {
+            MyGamePortfolio.Models.GameStatus.Completed => "Tamamlandı",
+            MyGamePortfolio.Models.GameStatus.InDevelopment => "Geliştirilmekte",
+            MyGamePortfolio.Models.GameStatus.OnHold => "Beklemede",
+            MyGamePortfolio.Models.GameStatus.Prototype => "Prototip",
+            _ => "Bilinmiyor"
+        };
+    }
+}

@@ -1,0 +1,274 @@
+@{
+    ViewData["Title"] = "İletişim";
+}
+
+<div class="container mt-5 pt-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="text-center mb-5">
+                <h1 class="display-4 fw-bold text-gradient">İletişim</h1>
+                <p class="lead">Projeleriniz için benimle iletişime geçin</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row g-5">
+        <!-- Contact Info -->
+        <div class="col-lg-4">
+            <div class="sticky-top" style="top: 100px;">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-address-card me-2"></i>İletişim Bilgileri</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="contact-item mb-3">
+                            <i class="fas fa-envelope text-primary me-3"></i>
+                            <div>
+                                <strong>E-posta</strong><br>
+                                <a href="mailto:your.email@example.com" class="text-decoration-none">your.email@example.com</a>
+                            </div>
+                        </div>
+                        <div class="contact-item mb-3">
+                            <i class="fab fa-linkedin text-primary me-3"></i>
+                            <div>
+                                <strong>LinkedIn</strong><br>
+                                <a href="#" target="_blank" class="text-decoration-none">linkedin.com/in/yourprofile</a>
+                            </div>
+                        </div>
+                        <div class="contact-item mb-3">
+                            <i class="fab fa-github text-primary me-3"></i>
+                            <div>
+                                <strong>GitHub</strong><br>
+                                <a href="#" target="_blank" class="text-decoration-none">github.com/yourusername</a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt text-primary me-3"></i>
+                            <div>
+                                <strong>Konum</strong><br>
+                                <span class="text-muted">İstanbul, Türkiye</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-clock me-2"></i>Çalışma Saatleri</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Pazartesi - Cuma</span>
+                            <span class="text-muted">09:00 - 18:00</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Cumartesi</span>
+                            <span class="text-muted">10:00 - 16:00</span>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <span>Pazar</span>
+                            <span class="text-muted">Kapalı</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Contact Form -->
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-paper-plane me-2"></i>Mesaj Gönder</h5>
+                </div>
+                <div class="card-body">
+                    <form id="contactForm">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="firstName" class="form-label">Ad</label>
+                                <input type="text" class="form-control" id="firstName" name="firstName" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="lastName" class="form-label">Soyad</label>
+                                <input type="text" class="form-control" id="lastName" name="lastName" required>
+                            </div>
+                            <div class="col-12">
+                                <label for="email" class="form-label">E-posta</label>
+                                <input type="email" class="form-control" id="email" name="email" required>
+                            </div>
+                            <div class="col-12">
+                                <label for="subject" class="form-label">Konu</label>
+                                <select class="form-select" id="subject" name="subject" required>
+                                    <option value="">Bir konu seçin</option>
+                                    <option value="game-development">Oyun Geliştirme Projesi</option>
+                                    <option value="collaboration">İş Birliği Teklifi</option>
+                                    <option value="consultation">Danışmanlık</option>
+                                    <option value="other">Diğer</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label for="budget" class="form-label">Bütçe Aralığı (Opsiyonel)</label>
+                                <select class="form-select" id="budget" name="budget">
+                                    <option value="">Belirtmek istemiyorum</option>
+                                    <option value="under-1000">1.000 TL'den az</option>
+                                    <option value="1000-5000">1.000 - 5.000 TL</option>
+                                    <option value="5000-10000">5.000 - 10.000 TL</option>
+                                    <option value="10000-25000">10.000 - 25.000 TL</option>
+                                    <option value="over-25000">25.000 TL'den fazla</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label for="message" class="form-label">Mesajınız</label>
+                                <textarea class="form-control" id="message" name="message" rows="5" 
+                                          placeholder="Projeniz hakkında detayları paylaşın..." required></textarea>
+                                <div class="form-text">En az 20 karakter yazın.</div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="privacy" name="privacy" required>
+                                    <label class="form-check-label" for="privacy">
+                                        <a href="#" class="text-decoration-none">Gizlilik politikasını</a> okudum ve kabul ediyorum.
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="fas fa-paper-plane me-2"></i>Mesajı Gönder
+                                </button>
+                                <button type="reset" class="btn btn-outline-secondary btn-lg ms-2">
+                                    <i class="fas fa-undo me-2"></i>Temizle
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- FAQ Section -->
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-question-circle me-2"></i>Sıkça Sorulan Sorular</h5>
+                </div>
+                <div class="card-body">
+                    <div class="accordion" id="faqAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faq1">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" 
+                                        data-bs-target="#collapse1">
+                                    Bir oyun projesi ne kadar sürede tamamlanır?
+                                </button>
+                            </h2>
+                            <div id="collapse1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Proje süresi, oyunun karmaşıklığına göre değişir. Basit bir 2D oyun 2-4 hafta, 
+                                    kompleks bir 3D oyun ise 2-6 ay sürebilir.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faq2">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" 
+                                        data-bs-target="#collapse2">
+                                    Hangi platformlar için oyun geliştirebiliyorsunuz?
+                                </button>
+                            </h2>
+                            <div id="collapse2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    PC (Windows, Mac, Linux), mobil (iOS, Android), web tabanlı oyunlar ve 
+                                    konsol platformları için geliştirme yapabiliyorum.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faq3">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" 
+                                        data-bs-target="#collapse3">
+                                    Oyun fikrimin telif hakkı güvende mi?
+                                </button>
+                            </h2>
+                            <div id="collapse3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Evet, tüm projeler için gizlilik anlaşması imzalıyorum. Fikriniz ve 
+                                    projenizle ilgili tüm bilgiler güvenle korunur.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // Form validation
+    const firstName = document.getElementById('firstName').value.trim();
+    const lastName = document.getElementById('lastName').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const subject = document.getElementById('subject').value;
+    const message = document.getElementById('message').value.trim();
+    const privacy = document.getElementById('privacy').checked;
+    
+    if (!firstName || !lastName || !email || !subject || !message || !privacy) {
+        alert('Lütfen tüm zorunlu alanları doldurun.');
+        return;
+    }
+    
+    if (message.length < 20) {
+        alert('Mesajınız en az 20 karakter olmalıdır.');
+        return;
+    }
+    
+    // Simulate form submission
+    const btn = this.querySelector('button[type="submit"]');
+    const originalText = btn.innerHTML;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Gönderiliyor...';
+    btn.disabled = true;
+    
+    setTimeout(() => {
+        alert('Mesajınız başarıyla gönderildi! En kısa sürede size geri dönüş yapacağım.');
+        this.reset();
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+    }, 2000);
+});
+
+// Real-time message length counter
+document.getElementById('message').addEventListener('input', function() {
+    const length = this.value.length;
+    const helpText = this.parentNode.querySelector('.form-text');
+    
+    if (length < 20) {
+        helpText.textContent = `En az 20 karakter yazın. (${length}/20)`;
+        helpText.className = 'form-text text-danger';
+    } else {
+        helpText.textContent = `${length} karakter`;
+        helpText.className = 'form-text text-success';
+    }
+});
+</script>
+}
+
+<style>
+.contact-item {
+    display: flex;
+    align-items-flex-start;
+}
+
+.contact-item i {
+    width: 20px;
+    flex-shrink: 0;
+}
+
+.sticky-top {
+    z-index: 1020;
+}
+
+.accordion-button:not(.collapsed) {
+    background-color: rgba(13, 110, 253, 0.1);
+    color: var(--bs-primary);
+}
+</style>

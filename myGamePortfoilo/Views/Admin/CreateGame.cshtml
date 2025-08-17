@@ -1,0 +1,136 @@
+@model MyGamePortfolio.Models.GameCreateEditViewModel
+
+@{
+    ViewData["Title"] = "Yeni Oyun Ekle";
+}
+
+<div class="container mt-5 pt-4">
+    <div class="row">
+        <div class="col-12">
+            <nav aria-label="breadcrumb" class="mb-4">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a asp-action="Index">Admin Panel</a></li>
+                    <li class="breadcrumb-item active">Yeni Oyun Ekle</li>
+                </ol>
+            </nav>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="mb-0">
+                        <i class="fas fa-plus me-2"></i>Yeni Oyun Ekle
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <form asp-action="CreateGame" method="post" enctype="multipart/form-data">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="Title" class="form-label"></label>
+                                    <input asp-for="Title" class="form-control" placeholder="Oyun adını girin" />
+                                    <span asp-validation-for="Title" class="text-danger"></span>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label asp-for="Category" class="form-label"></label>
+                                    <select asp-for="Category" class="form-select">
+                                        <option value="">Kategori seçin</option>
+                                        <option value="Action">Action</option>
+                                        <option value="Adventure">Adventure</option>
+                                        <option value="Puzzle">Puzzle</option>
+                                        <option value="Racing">Racing</option>
+                                        <option value="Strategy">Strategy</option>
+                                        <option value="RPG">RPG</option>
+                                        <option value="Simulation">Simulation</option>
+                                        <option value="Sports">Sports</option>
+                                    </select>
+                                    <span asp-validation-for="Category" class="text-danger"></span>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label asp-for="Status" class="form-label"></label>
+                                    <select asp-for="Status" class="form-select">
+                                        <option value="InDevelopment">Geliştirilmekte</option>
+                                        <option value="Completed">Tamamlandı</option>
+                                        <option value="OnHold">Beklemede</option>
+                                        <option value="Prototype">Prototip</option>
+                                    </select>
+                                    <span asp-validation-for="Status" class="text-danger"></span>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label asp-for="ImageUrl" class="form-label"></label>
+                                    <input asp-for="ImageUrl" class="form-control" placeholder="https://example.com/image.jpg" />
+                                    <div class="form-text">Oyunun kapak resminin URL'sini girin</div>
+                                    <span asp-validation-for="ImageUrl" class="text-danger"></span>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="GameUrl" class="form-label"></label>
+                                    <input asp-for="GameUrl" class="form-control" placeholder="https://example.com/game" />
+                                    <div class="form-text">Oyunun oynanabileceği URL (opsiyonel)</div>
+                                    <span asp-validation-for="GameUrl" class="text-danger"></span>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label asp-for="GitHubUrl" class="form-label"></label>
+                                    <input asp-for="GitHubUrl" class="form-control" placeholder="https://github.com/username/repo" />
+                                    <div class="form-text">GitHub repository URL'si (opsiyonel)</div>
+                                    <span asp-validation-for="GitHubUrl" class="text-danger"></span>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label asp-for="TechnologiesString" class="form-label"></label>
+                                    <input asp-for="TechnologiesString" class="form-control" placeholder="Unity, C#, Blender" />
+                                    <div class="form-text">Kullanılan teknolojileri virgülle ayırarak yazın</div>
+                                    <span asp-validation-for="TechnologiesString" class="text-danger"></span>
+                                </div>
+                                
+                                <div class="mb-3 form-check">
+                                    <input asp-for="IsActive" class="form-check-input" />
+                                    <label asp-for="IsActive" class="form-check-label"></label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label asp-for="ShortDescription" class="form-label"></label>
+                            <textarea asp-for="ShortDescription" class="form-control" rows="2" 
+                                      placeholder="Oyun hakkında kısa bir açıklama"></textarea>
+                            <span asp-validation-for="ShortDescription" class="text-danger"></span>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label asp-for="Description" class="form-label"></label>
+                            <textarea asp-for="Description" class="form-control" rows="4" 
+                                      placeholder="Oyun hakkında detaylı açıklama"></textarea>
+                            <span asp-validation-for="Description" class="text-danger"></span>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label asp-for="ScreenshotsString" class="form-label"></label>
+                            <textarea asp-for="ScreenshotsString" class="form-control" rows="3" 
+                                      placeholder="URL1, URL2, URL3"></textarea>
+                            <div class="form-text">Ekran görüntülerinin URL'lerini virgülle ayırarak yazın</div>
+                            <span asp-validation-for="ScreenshotsString" class="text-danger"></span>
+                        </div>
+                        
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-save me-1"></i>Kaydet
+                            </button>
+                            <a asp-action="Index" class="btn btn-secondary">
+                                <i class="fas fa-times me-1"></i>İptal
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
